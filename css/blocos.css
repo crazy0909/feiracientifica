@@ -1,0 +1,218 @@
+/* blocos.css
+   Estilos das seções do site. Reúne o que antes estava em mc.css e projetos.css
+   (agora todas as páginas usam o mesmo conjunto) e inclui os tipos novos de seção. */
+
+/* ---------- fundo da página (escolhido no painel) ---------- */
+body[data-fundo="principal"] { background-color: var(--principal); }
+body[data-fundo="principal2"] { background-color: var(--principal-2); }
+
+.quebra { white-space: pre-line; }
+
+.aviso-pagina {
+  color: var(--texto-2);
+  text-align: center;
+  padding: 80px 20px;
+  background: var(--principal);
+  margin: 0;
+}
+.aviso-pagina a { color: var(--destaque); }
+
+.marca .logo-img { height: 40px; width: auto; max-width: 120px; object-fit: contain; flex-shrink: 0; }
+
+/* ---------- texto formatado (editor do painel) ---------- */
+.rt > :first-child { margin-top: 0; }
+.rt > :last-child { margin-bottom: 0; }
+.rt p, .rt li, .rt blockquote { color: var(--texto-2); font-size: 19px; line-height: 1.55; }
+.rt h2, .rt h3, .rt h4 { color: var(--destaque); }
+.rt a { color: var(--destaque); }
+.rt ul, .rt ol { padding-left: 1.4em; }
+.rt li { margin: .6em 0; }
+.rt blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--destaque); }
+.text-3011 .rt p { font-size: large; }
+
+/* título opcional de seções (cards, galeria, vídeos) */
+.sec-titulo {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  color: var(--destaque);
+}
+
+/* ---------- Título de página ---------- */
+.secao-titulo { display: flex; justify-content: center; }
+.titulo {
+  padding: 10px 20px;
+  text-align: left;
+  color: var(--texto-1);
+  border-bottom: solid var(--destaque) 1px;
+}
+
+/* ---------- Destaque: imagem + texto ---------- */
+.container-3011.inverso { flex-direction: row-reverse; }
+.container-3011.inverso .text-3011 { padding-left: 0; padding-right: 50px; }
+.text-3011 .btn { margin-top: 16px; }
+
+/* ---------- Texto com imagem ---------- */
+.hero-mc {
+  display: block;
+  border-bottom: solid var(--principal-2) 1px;
+}
+.hero-mc .interno { justify-content: center; align-items: center; }
+.hero-mc.inverso .interno { flex-direction: row-reverse; }
+
+.mc-texto {
+  max-width: 50%;
+  background-color: var(--principal-3);
+  padding: 30px;
+  border-radius: 20px;
+}
+.mc-texto.largo { max-width: 100%; width: 100%; }
+.mc-texto h2 { margin-top: 0; color: var(--destaque); }
+
+.mc-art { max-width: 50%; }
+.mc-art img {
+  width: 700px;
+  max-width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+/* ---------- Blocos de texto ---------- */
+.projeto-mc { width: 100%; }
+.pjmc { display: flex; flex-direction: column; align-items: stretch; }
+.pjmc h1 { color: var(--destaque); }
+.pj {
+  width: 100%;
+  padding: 30px;
+  background-color: var(--principal-2);
+  border-radius: 20px;
+  box-shadow: inset 0 30px 20px -7px rgba(41, 151, 127, 0.3),
+    inset 0 -30px 20px -7px rgba(41, 151, 127, 0.3);
+}
+.pj h1 { color: var(--texto-1); }
+.pj .rt p { color: var(--texto-2); font-size: 19px; }
+
+/* ---------- Vídeos ---------- */
+.vdbox { margin-top: 60px; width: 100%; }
+.vdbox .interno { flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.vd {
+  padding: 10px;
+  background-color: var(--principal-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 20px;
+}
+.vd p {
+  color: var(--destaque);
+  width: fit-content;
+  font-weight: bold;
+  border-bottom: solid var(--texto-2) 1px;
+}
+.vd video { width: 500px; max-width: 100%; height: auto; }
+.vd iframe { width: 500px; max-width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+
+/* ---------- Cards: lista (antes projetos.css) ---------- */
+.projetos-lista {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.projeto-linha {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.projeto-linha:last-child { border-bottom: none; }
+.projetos-lista.alternado .projeto-linha:nth-child(even) { flex-direction: row-reverse; }
+.projeto-imagem { flex: 0 0 45%; }
+.projeto-imagem img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+.projeto-texto { flex: 1; min-width: 0; }
+.projeto-texto h2 { margin: 0 0 12px; color: var(--destaque); }
+.projeto-texto p {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 18px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+.projeto-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 22px;
+  background: var(--destaque);
+  color: var(--principal-3);
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.projeto-link:hover { background: var(--destaque-hover); }
+.projetos-lista > .sec-titulo { margin-bottom: 0; }
+
+/* ---------- Cards: grade ---------- */
+.cards-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.cards-grade .proj-card { flex: initial; }
+.cards-grade .proj-vazio { grid-column: 1 / -1; }
+
+.proj-vazio { color: var(--texto-2); }
+.galeria-vazia { color: var(--texto-2); }
+.galeria > .sec-titulo { max-width: 1100px; }
+
+/* ---------- Celular / telas médias ---------- */
+@media (max-width: 900px) {
+  .container-3011.inverso { flex-direction: column; }
+  .container-3011.inverso .text-3011 { padding-right: 0; }
+
+  .hero-mc .interno,
+  .hero-mc.inverso .interno {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px 20px;
+  }
+  .mc-texto, .mc-art { max-width: 100%; width: 100%; margin: 0; }
+  .mc-texto { order: 1; }
+  .mc-art { order: 2; }
+  .mc-art img { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+
+  .projeto-linha,
+  .projetos-lista.alternado .projeto-linha:nth-child(even) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 24px 0;
+  }
+  .projeto-imagem { flex: 0 0 auto; width: 100%; }
+  .projeto-imagem img { height: auto; aspect-ratio: 16 / 10; }
+  .projeto-texto p { font-size: 17px; }
+}
+
+@media (max-width: 600px) {
+  .titulo { padding: 10px 16px; }
+  .hero-mc .interno { padding: 16px; gap: 16px; }
+  .mc-texto { padding: 20px; }
+  .rt p, .rt li, .pj .rt p { font-size: 17px; }
+  .pj { padding: 20px; border-radius: 14px; }
+  .vdbox { margin-top: 36px; padding: 0 16px; }
+  .vd { width: 100%; }
+  .vd video, .vd iframe { width: 100%; }
+}
+
+/* ícones da faixa de informações usam a cor de destaque */
+.crono svg { color: var(--destaque); }
